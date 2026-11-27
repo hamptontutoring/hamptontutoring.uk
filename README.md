@@ -27,6 +27,15 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
+## After changing the CSS or JavaScript
+
+GitHub Pages tells browsers to keep files for 10 minutes, so a visitor can end up with a new page and an old stylesheet. The `?v=` on the `site.css` and `site.js` links in `index.html` and `404.html` stops that: when it changes, browsers fetch the new files. Update it with:
+
+```sh
+V=$(cat assets/css/site.css assets/js/site.js | shasum | cut -c1-8)
+sed -i '' -E "s#(assets/css/site\.css|assets/js/site\.js)(\?v=[a-z0-9]+)?\"#\1?v=$V\"#g" index.html 404.html
+```
+
 ## Brand
 
 - **Colours:** Evergreen `#10302A`, Paper `#F4F6F3`, Highlighter `#F5D547` (the one accent), Leaf `#276B54`, Sage `#E4ECE7`, Rule `#D9E1DC`.
