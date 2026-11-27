@@ -18,7 +18,24 @@
     emailLinks.forEach(function (el) {
       el.setAttribute("href", "mailto:" + EMAIL);
       if (el.hasAttribute("data-email-text")) { el.textContent = EMAIL; }
+      if (el.hasAttribute("data-email-copy")) { addCopyButton(el); }
     });
+  };
+
+  /* A small "Copy" button next to the revealed address, for people with no mail app set up. */
+  var addCopyButton = function (link) {
+    if (!navigator.clipboard) { return; }
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(EMAIL).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 2000);
+      });
+    });
+    link.insertAdjacentElement("afterend", btn);
   };
   emailLinks.forEach(function (el) {
     el.addEventListener("click", function (e) {
