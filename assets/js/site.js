@@ -4,15 +4,29 @@
   "use strict";
 
   /* ---- Email address ----
-     The address never appears in the HTML, so bots that scrape page source for
-     addresses don't find it. It's stored reversed and put together here. */
+     The address never appears in the HTML, and it isn't added to the page until someone
+     clicks an email link, so bots that read the page (with or without running scripts)
+     don't find it. It's stored reversed and put together here. */
   var EMAIL = ["moc.kooltuo", "gnirotut.notpmah"].map(function (s) {
     return s.split("").reverse().join("");
   }).reverse().join("@");
 
-  document.querySelectorAll("[data-email]").forEach(function (el) {
-    el.setAttribute("href", "mailto:" + EMAIL);
-    if (el.hasAttribute("data-email-text")) { el.textContent = EMAIL; }
+  var emailLinks = document.querySelectorAll("[data-email]");
+  var revealed = false;
+  var revealEmail = function () {
+    revealed = true;
+    emailLinks.forEach(function (el) {
+      el.setAttribute("href", "mailto:" + EMAIL);
+      if (el.hasAttribute("data-email-text")) { el.textContent = EMAIL; }
+    });
+  };
+  emailLinks.forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      if (revealed) { return; } // already a normal mailto link
+      e.preventDefault();
+      revealEmail(); // shows the address, so it can be copied if no mail app opens
+      window.location.href = "mailto:" + EMAIL;
+    });
   });
 
   /* ---- Mobile menu ---- */
