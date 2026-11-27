@@ -151,7 +151,7 @@ html:not(.js) .needs-js { display: none !important; }
 .site-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding-top: 12px; padding-bottom: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
 .brand:hover { color: var(--ink); }
-.brand__mark { width: 40px; height: 40px; }
+.brand__mark { flex: none; width: 40px; height: 40px; }
 .brand__name { font-family: var(--font-head); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
 .site-nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; }
 .site-nav a { color: var(--ink); text-decoration: none; }
@@ -391,8 +391,11 @@ html:not(.js) .needs-js { display: none !important; }
 .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
 .footer__brand { flex: 1 1 300px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .footer__brand p { font-size: 15px; line-height: 1.6; color: var(--on-dark-2); }
-.footer__cols { display: flex; flex-wrap: wrap; gap: 32px 56px; }
-.footer__col { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+.footer__cols { display: flex; gap: 32px clamp(32px, 6vw, 56px); min-width: 0; }
+.footer__col { display: flex; flex-direction: column; gap: 12px; min-width: 0; font-size: 15px; }
+.footer__col a { overflow-wrap: anywhere; }
+.footer__col:first-child { flex: none; }
+.footer__col:first-child a { white-space: nowrap; }
 .footer__col h2 { font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-dark-2); }
 .footer__col span { color: var(--on-dark-2); }
 .footer__bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--dark-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--on-dark-2); }

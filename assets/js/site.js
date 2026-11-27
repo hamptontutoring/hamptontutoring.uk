@@ -17,7 +17,12 @@
     revealed = true;
     emailLinks.forEach(function (el) {
       el.setAttribute("href", "mailto:" + EMAIL);
-      if (el.hasAttribute("data-email-text")) { el.textContent = EMAIL; }
+      if (el.hasAttribute("data-email-text")) {
+        // <wbr> lets the address break after the @ in narrow spaces like the footer
+        var parts = EMAIL.split("@");
+        el.textContent = "";
+        el.append(parts[0] + "@", document.createElement("wbr"), parts[1]);
+      }
       if (el.hasAttribute("data-email-copy")) { addCopyButton(el); }
     });
   };
@@ -39,10 +44,9 @@
   };
   emailLinks.forEach(function (el) {
     el.addEventListener("click", function (e) {
-      if (revealed) { return; } // already a normal mailto link
+      if (revealed) { return; } // once shown, it's a normal mailto link
       e.preventDefault();
-      revealEmail(); // shows the address, so it can be copied if no mail app opens
-      window.location.href = "mailto:" + EMAIL;
+      revealEmail(); // the first click only shows the address
     });
   });
 
